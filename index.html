@@ -13,50 +13,128 @@
             <p class="subtitle">Stay hydrated, stay healthy</p>
         </header>
 
-        <div class="stats-card">
-            <div class="stat">
-                <span class="stat-label">Today's Goal</span>
+        <!-- Achievement Badge Display -->
+        <div class="badge-container" id="badgeContainer">
+            <div class="badge-scroll" id="badgeScroll"></div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <span class="stat-label">Daily Goal</span>
                 <span class="stat-value">2000 ml</span>
             </div>
-            <div class="stat">
-                <span class="stat-label">Total Today</span>
+            <div class="stat-card">
+                <div class="stat-icon">💧</div>
+                <span class="stat-label">Today's Total</span>
                 <span class="stat-value" id="todayTotal">0 ml</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <span class="stat-label">Streak</span>
+                <span class="stat-value" id="streakCount">0 days</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <span class="stat-label">Badges</span>
+                <span class="stat-value" id="badgeCount">0</span>
             </div>
         </div>
 
-        <div class="progress-container">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-card">
+            <div class="progress-header">
+                <span class="progress-label">Daily Progress</span>
+                <span class="progress-percentage" id="progressText">0%</span>
             </div>
-            <span class="progress-text" id="progressText">0%</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">
+                    <div class="progress-shine"></div>
+                </div>
+            </div>
+            <div class="progress-milestone">
+                <span class="milestone">0ml</span>
+                <span class="milestone">500ml</span>
+                <span class="milestone">1000ml</span>
+                <span class="milestone">1500ml</span>
+                <span class="milestone">2000ml</span>
+            </div>
         </div>
 
         <div class="input-card">
-            <h2>Add Water Intake</h2>
-            <div class="input-group">
-                <input type="number" id="waterAmount" placeholder="Enter amount in ml" min="0">
-                <button class="btn btn-primary" onclick="addWaterIntake()">Add</button>
+            <h2>⚡ Quick Add</h2>
+            <div class="vessel-grid">
+                <button class="vessel-btn" onclick="quickAdd(200, 'Small Glass')" title="Small Glass">
+                    <div class="vessel-icon">🥃</div>
+                    <div class="vessel-label">Small Glass</div>
+                    <div class="vessel-amount">200ml</div>
+                </button>
+                <button class="vessel-btn" onclick="quickAdd(250, 'Glass')" title="Standard Glass">
+                    <div class="vessel-icon">🥤</div>
+                    <div class="vessel-label">Glass</div>
+                    <div class="vessel-amount">250ml</div>
+                </button>
+                <button class="vessel-btn" onclick="quickAdd(330, 'Can')" title="Can">
+                    <div class="vessel-icon">🥫</div>
+                    <div class="vessel-label">Can</div>
+                    <div class="vessel-amount">330ml</div>
+                </button>
+                <button class="vessel-btn" onclick="quickAdd(500, 'Bottle')" title="Small Bottle">
+                    <div class="vessel-icon">🍼</div>
+                    <div class="vessel-label">Bottle</div>
+                    <div class="vessel-amount">500ml</div>
+                </button>
+                <button class="vessel-btn" onclick="quickAdd(750, 'Large Bottle')" title="Large Bottle">
+                    <div class="vessel-icon">🍾</div>
+                    <div class="vessel-label">Large Bottle</div>
+                    <div class="vessel-amount">750ml</div>
+                </button>
+                <button class="vessel-btn" onclick="quickAdd(1000, 'Jug')" title="Jug">
+                    <div class="vessel-icon">🏺</div>
+                    <div class="vessel-label">Jug</div>
+                    <div class="vessel-amount">1000ml</div>
+                </button>
             </div>
-            <div class="quick-add">
-                <button class="btn-quick" onclick="quickAdd(250)">250ml</button>
-                <button class="btn-quick" onclick="quickAdd(500)">500ml</button>
-                <button class="btn-quick" onclick="quickAdd(750)">750ml</button>
+            
+            <div class="custom-input-section">
+                <h3>Custom Amount</h3>
+                <div class="input-group">
+                    <input type="number" id="waterAmount" placeholder="Enter amount in ml" min="0">
+                    <button class="btn btn-primary" onclick="addWaterIntake()">
+                        <span>Add</span>
+                    </button>
+                </div>
             </div>
         </div>
 
         <div class="entries-card">
             <div class="entries-header">
-                <h2>Today's Entries</h2>
-                <button class="btn btn-secondary" onclick="clearToday()">Clear Today</button>
+                <h2>📋 Today's Entries</h2>
+                <button class="btn btn-secondary" onclick="clearToday()">Clear All</button>
             </div>
             <div id="entriesList" class="entries-list">
                 <p class="empty-state">No entries yet. Start tracking your water intake!</p>
             </div>
         </div>
 
+        <div class="achievements-card">
+            <h2>🏆 Your Achievements</h2>
+            <div id="achievementsList" class="achievements-grid"></div>
+        </div>
+
         <div class="history-card">
-            <h2>History</h2>
+            <h2>📊 History</h2>
             <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div class="achievement-notification" id="achievementNotification">
+        <div class="achievement-content">
+            <div class="achievement-badge-large" id="achievementBadge"></div>
+            <div class="achievement-text">
+                <h3 id="achievementTitle"></h3>
+                <p id="achievementDesc"></p>
+            </div>
         </div>
     </div>
 
