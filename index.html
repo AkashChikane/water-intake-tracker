@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Intake Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💧 Water Intake Tracker</h1>
+            <p class="subtitle">Stay hydrated, stay healthy</p>
+        </header>
+
+        <div class="stats-card">
+            <div class="stat">
+                <span class="stat-label">Today's Goal</span>
+                <span class="stat-value">2000 ml</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Total Today</span>
+                <span class="stat-value" id="todayTotal">0 ml</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <div class="input-card">
+            <h2>Add Water Intake</h2>
+            <div class="input-group">
+                <input type="number" id="waterAmount" placeholder="Enter amount in ml" min="0">
+                <button class="btn btn-primary" onclick="addWaterIntake()">Add</button>
+            </div>
+            <div class="quick-add">
+                <button class="btn-quick" onclick="quickAdd(250)">250ml</button>
+                <button class="btn-quick" onclick="quickAdd(500)">500ml</button>
+                <button class="btn-quick" onclick="quickAdd(750)">750ml</button>
+            </div>
+        </div>
+
+        <div class="entries-card">
+            <div class="entries-header">
+                <h2>Today's Entries</h2>
+                <button class="btn btn-secondary" onclick="clearToday()">Clear Today</button>
+            </div>
+            <div id="entriesList" class="entries-list">
+                <p class="empty-state">No entries yet. Start tracking your water intake!</p>
+            </div>
+        </div>
+
+        <div class="history-card">
+            <h2>History</h2>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
